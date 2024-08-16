@@ -2,22 +2,6 @@
 Author: Software Carpentry, with edits by Jessica Cooperstone. Date:
 2024-08-19
 
-- [The grammar of graphics](#the-grammar-of-graphics)
-- [Looking at our data and getting set
-  up](#looking-at-our-data-and-getting-set-up)
-- [Building our plot](#building-our-plot)
-  - [Challenge 1](#challenge-1)
-  - [Challenge 2](#challenge-2)
-- [Adding more layers](#adding-more-layers)
-  - [Challenge 3](#challenge-3)
-  - [Transformations and statistics](#transformations-and-statistics)
-    - [Challenge 4A](#challenge-4a)
-    - [Challenge 4B](#challenge-4b)
-  - [Multi-panel figures](#multi-panel-figures)
-  - [Modifying text](#modifying-text)
-  - [Exporting a plot](#exporting-a-plot)
-    - [Challenge 5](#challenge-5)
-
 In this episode, we will learn about how to create publication-quality
 graphics in R using the tidyverse package
 [`ggplot2`](https://ggplot2.tidyverse.org/). Plotting data is a very
