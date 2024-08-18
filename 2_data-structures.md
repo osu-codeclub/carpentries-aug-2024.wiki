@@ -4,16 +4,26 @@ Author: Software Carpentry, with edits by Jelmer Poelstra. Date:
 
 <br>
 
-In this episode, we will learn about R’s **data structures** and **data
+In this session, we will learn about R’s **data structures** and **data
 types**.
 
-- Data structures are the kinds of objects (or we could say containers)
-  that R has available to store data in. Here, we will cover the two
-  most common data structures, *vectors* and *data frames*.
+- Data structures are the kinds of objects that R can store data in.
+  Here, we will cover the two most common ones: *vectors* and *data
+  frames*.
 
 - Data types are how R distinguishes between different kinds of data
   like numbers and character strings. Here, we’ll talk about the 4 main
   data types: `character`, `integer`, `double`, and `logical.`
+
+During this session, I will write my code in a script and send it to the
+console from there. So, I will start by opening a new script (`+` symbol
+in toolbar at the top =\> “R Script”, *or* “File” =\> “New file” =\> R
+Script”), and I will save it straight away as `data-structures.R` in a
+folder on my Desktop (create a new folder there or anywhere else for
+this workshop, if you haven’t done so already).
+
+I will also change my Pane Layout to have the script and the console
+side-by-side.
 
 <br>
 
@@ -101,10 +111,10 @@ vector_append
     [1] "vhagar" "meleys"
 
 ``` r
-c(vector_append, "balerion")
+c(vector_append, "balerion the dread")
 ```
 
-    [1] "vhagar"   "meleys"   "balerion"
+    [1] "vhagar"             "meleys"             "balerion the dread"
 
 To create vectors with series of numbers, a couple of shortcuts are
 available. First, you can make series of whole numbers with the `:`
@@ -158,8 +168,8 @@ from our Carpentries lesson.)
 ### Challenge 1
 
 **A.** Start by making a vector `x` with the whole numbers 1 through 26.
-Then, multiply each element in the vector by 5 to create vector `y`.
-Check your results by printing both vectors.
+Then, subtract 0.5 from each element in the vector and save the result
+in vector `y`. Check your results by printing both vectors.
 
 <details>
 <summary>
@@ -175,12 +185,12 @@ x
     [26] 26
 
 ``` r
-y <- x * 5
+y <- x - 0.5
 y
 ```
 
-     [1]   5  10  15  20  25  30  35  40  45  50  55  60  65  70  75  80  85  90  95
-    [20] 100 105 110 115 120 125 130
+     [1]  0.5  1.5  2.5  3.5  4.5  5.5  6.5  7.5  8.5  9.5 10.5 11.5 12.5 13.5 14.5
+    [16] 15.5 16.5 17.5 18.5 19.5 20.5 21.5 22.5 23.5 24.5 25.5
 
 </details>
 
@@ -344,11 +354,11 @@ cats
     2  black    5.0            0
     3  tabby    3.2            1
 
-What we really did above is to create 3 vectors, all of length 3, and
+What we really did above is to create 4 vectors, all of length 3, and
 pasted them side-by-side to create a data frame. We also gave each
 vector a name, which became the column names.
 
-The resulting data frame has 3 rows (one for each cat) and 3 columns
+The resulting data frame has 3 rows (one for each cat) and 4 columns
 (each with a type of info about the cats, like coat color).
 
 In data frames, typically:
@@ -385,56 +395,43 @@ that with the *dplyr* package in the next episode.
 
 ## Data types
 
-Consider the following two examples of operating on the data in a data
-frame:
-
-- Say we discovered that the scale is off by 2 kg, and we try to adjust
-  the weight:
-
-``` r
-cats$weight + 2
-```
-
-    [1] 4.1 7.0 5.2
-
-- Or we want to build sentences based on the coat color:
-
-``` r
-paste("My cat is", cats$coat)
-```
-
-    [1] "My cat is calico" "My cat is black"  "My cat is tabby" 
-
-But now, now let’s see a third example, which fails:
-
-``` r
-cats$weight + cats$coat
-```
-
-    Error in cats$weight + cats$coat: non-numeric argument to binary operator
-
-Understanding why this failed is key to successfully analyzing data in
-R.
-
-<br>
-
 ### R’s main Data Types
 
-If you guessed that the last command will return an error because `2.1`
-plus `"black"` is nonsense, you’re right – and you already have some
-intuition for an important concept in programming called *data types*.
+R distinguishes between several kinds of data, such as between character
+strings and numbers, in a formal way, and uses several “data types” to
+do so. The behavior of R in various operations will heavily depend on
+the data type – for example, the below fails:
+
+``` r
+"valerion" * 5
+```
+
+    Error in "valerion" * 5: non-numeric argument to binary operator
 
 We can ask what type of data something is in R using the `typeof()`
 function:
 
 ``` r
-typeof(cats$weight)
+typeof("valerion")
 ```
 
-    [1] "double"
+    [1] "character"
 
-We’ll go over the 4 common types: `double` (also called `numeric`),
-`integer`, `character`, and `logical`.
+So the data type is `character`, which we commonly refer to as character
+strings or strings. In formal terms, R will not allow us to perform
+mathematical functions on vectors of type `character`.
+
+The `character` data type typically contains letters but can have any
+character, including numbers, as long as it is quoted:
+
+``` r
+typeof("5")
+```
+
+    [1] "character"
+
+Besides `character`, the other 3 common data types are `double` (also
+called `numeric`), `integer`, and `logical`.
 
 - `double` / `numeric` – numbers that can have decimal points:
 
@@ -452,16 +449,7 @@ typeof(1:3)
 
     [1] "integer"
 
-- `character` – strings, which typically contain letters but can have
-  any character:
-
-``` r
-typeof("banana")
-```
-
-    [1] "character"
-
-- `logical` (either `TRUE` or `FALSE`):
+- `logical` (either `TRUE` or `FALSE` – unquoted!):
 
 ``` r
 typeof(TRUE)
@@ -477,7 +465,183 @@ typeof(FALSE)
 
 <br>
 
-### Factors
+------------------------------------------------------------------------
+
+### Challenge 2
+
+What do you expect each of the following to produce?
+
+``` r
+typeof("TRUE")
+typeof(banana)
+```
+
+<details>
+<summary>
+Click for the solution
+</summary>
+
+1.  `"TRUE"` is `character` because of the quotes around it.
+2.  Recall the earlier example: this returns an error because the object
+    `banana` does not exist.
+
+</details>
+
+------------------------------------------------------------------------
+
+<br>
+
+### Vectors and data frame columns can only have 1 data type
+
+Vectors and individual columns in data frames can only be composed of a
+single data type. R will silently pick the “best-fitting” data type when
+you enter or read data into a data frame. Let’s see what the data types
+are in our `cats` data frame:
+
+``` r
+str(cats)
+```
+
+    'data.frame':   3 obs. of  3 variables:
+     $ coat        : chr  "calico" "black" "tabby"
+     $ weight      : num  2.1 5 3.2
+     $ likes_string: num  1 0 1
+
+- The `coat` column is `character`, abbreviated `chr`.
+- The `weight` column is `double`/`numeric`, abbreviated `num`.
+- The `likes_string` column is `integer`, abbreviated `int`.
+
+<br>
+
+------------------------------------------------------------------------
+
+### Challenge 3
+
+Given what we’ve learned so far, what type of vector do you think the
+following will produce?
+
+``` r
+quiz_vector <- c(2, 6, "3")
+```
+
+<details>
+<summary>
+Click for the solution
+</summary>
+
+It produces a `character` vector:
+
+``` r
+quiz_vector
+```
+
+    [1] "2" "6" "3"
+
+``` r
+typeof(quiz_vector)
+```
+
+    [1] "character"
+
+We’ll talk about what happened here in the next section.
+
+</details>
+
+------------------------------------------------------------------------
+
+<br>
+
+### Automatic Type Coercion
+
+What happened in the code from the challenge above is something called
+*type coercion*, which can be the source of many surprises, and is one
+reason we need to be aware of the basic data types and how R will
+interpret them. When R encounters a *mix of types* (here `double` and
+`character`) to be combined into a single vector, it will force them all
+to be the same type.
+
+Here is another example:
+
+``` r
+coercion_vector <- c("a", TRUE)
+coercion_vector
+```
+
+    [1] "a"    "TRUE"
+
+``` r
+typeof(coercion_vector)
+```
+
+    [1] "character"
+
+Like in two examples we’ve seen, you will most commonly run into
+situations where *numbers or logicals are converted to characters*.
+
+The nitty-gritty of type coercion aside, the point is: if your data
+doesn’t look like what you thought it was going to look like, type
+coercion may well be to blame!
+
+<br>
+
+### Manual Type Conversion
+
+Luckily, you are not simply at the mercy of whatever R decides to do
+automatically, but can convert vectors at will using the `as.` group of
+functions (here, try RStudio’s auto-complete function: Type “`as.`” and
+then press the TAB key):
+
+``` r
+as.double(c("0", "2", "4"))
+```
+
+    [1] 0 2 4
+
+``` r
+as.character(c(0, 2, 4))
+```
+
+    [1] "0" "2" "4"
+
+As another example, in our `cats` data, `likes_string` is numeric, but
+the `1`s and `0`s actually represent `TRUE` and `FALSE` (a common way of
+representing them).
+
+``` r
+cats$likes_string
+```
+
+    [1] 1 0 1
+
+We could use the `logical` data type here, by converting this column
+with the `as.logical()` function, which will turn 0’s into `FALSE` and
+everything else, including 1, to `TRUE`:
+
+``` r
+as.logical(cats$likes_string)
+```
+
+    [1]  TRUE FALSE  TRUE
+
+As you may have guessed, though, not all type conversions are possible:
+
+``` r
+as.double("kiwi")
+```
+
+    Warning: NAs introduced by coercion
+
+    [1] NA
+
+(`NA` is R’s way of denoting *missing data*.)
+
+<br>
+
+------------------------------------------------------------------------
+
+<br>
+
+## Factors
 
 In R, categorical data, like different treatments in an experiment, can
 be stored as “factors”. Factors are useful for statistical analyses and
@@ -515,194 +679,6 @@ typeof(diet_fct)
 
     [1] "integer"
 
-<br> <br>
-
-------------------------------------------------------------------------
-
-### Challenge 2
-
-What do you expect each of the following to produce?
-
-``` r
-typeof("2")
-typeof("TRUE")
-typeof(banana)
-```
-
-<details>
-<summary>
-Click for the solution
-</summary>
-
-1.  `"2"` is `character` because of the quotes around the number
-2.  Same principle as above: `"TRUE"` is `character`
-3.  Recall the earlier example: this returns an error because the object
-    `banana` does not exist.
-
-</details>
-
-------------------------------------------------------------------------
-
-<br> <br>
-
-### Vectors and data frame columns can only have 1 data type
-
-Vectors and individual columns in data frames can only be composed of a
-single data type. R will silently pick the “best-fitting” data type when
-you enter or read data into a data frame. Let’s see what the data types
-are in our `cats` data frame:
-
-``` r
-str(cats)
-```
-
-    'data.frame':   3 obs. of  3 variables:
-     $ coat        : chr  "calico" "black" "tabby"
-     $ weight      : num  2.1 5 3.2
-     $ likes_string: num  1 0 1
-
-- The `coat` column is `character`, abbreviated `chr`.
-- The `weight` column is `double`/`numeric`, abbreviated `num`.
-- The `likes_string` column is `integer`, abbreviated `int`.
-
-So, more formally, the reason that `cats$weight` + `cats$coat` failed is
-because we tried to apply a mathematical function to data that included
-strings.
-
-<br> <br>
-
-------------------------------------------------------------------------
-
-### Challenge 3
-
-Given what we’ve learned so far, what type of vector do you think the
-following will produce?
-
-``` r
-quiz_vector <- c(2, 6, "3")
-```
-
-<details>
-<summary>
-Click for the solution
-</summary>
-
-It produces a character vector:
-
-``` r
-quiz_vector
-```
-
-    [1] "2" "6" "3"
-
-``` r
-typeof(quiz_vector)
-```
-
-    [1] "character"
-
-We’ll talk about what happened here in the next section.
-
-</details>
-
-------------------------------------------------------------------------
-
-<br>
-
-### Automatic Type Coercion
-
-What happened in the code from the challenge above is something called
-*type coercion*, which can be the source of many surprises and the
-reason why we need to be aware of the basic data types and how R will
-interpret them. When R encounters a *mix of types* (here `double` and
-`character`) to be combined into a single vector, it will force them all
-to be the same type.
-
-Here is another example:
-
-``` r
-coercion_vector <- c("a", TRUE)
-coercion_vector
-```
-
-    [1] "a"    "TRUE"
-
-``` r
-typeof(coercion_vector)
-```
-
-    [1] "character"
-
-Like in two examples we’ve seen, you will most commonly run into
-situations where *numbers or logicals are converted to characters*.
-
-The nitty-gritty of type coercion aside, the point is: if your data
-doesn’t look like what you thought it was going to look like, type
-coercion may well be to blame; make sure everything is the same type in
-your vectors and your columns of data frames, or you will get nasty
-surprises!
-
-<br>
-
-### Manual Type Conversion
-
-Luckily, you are not simply at the mercy of whatever R decides to do
-automatically, but can convert vectors at will using the `as.` group of
-functions (here, try RStudio’s auto-complete function: Type “`as.`” and
-then press the TAB key):
-
-``` r
-as.double(c("0", "2", "4"))
-```
-
-    [1] 0 2 4
-
-``` r
-as.character(c(0, 2, 4))
-```
-
-    [1] "0" "2" "4"
-
-``` r
-as.logical(c(0, 2, 4))
-```
-
-    [1] FALSE  TRUE  TRUE
-
-For example, in our `cats` data `likes_string` is numeric, but we know
-that the 1s and 0s actually represent `TRUE` and `FALSE` (a common way
-of representing them).
-
-We should use the `logical` data type here, which has two states: `TRUE`
-or `FALSE`, which is exactly what our data represents. We can convert
-this column to a `logical` data type with the `as.logical()` function:
-
-``` r
-cats$likes_string
-```
-
-    [1] 1 0 1
-
-``` r
-as.logical(cats$likes_string)
-```
-
-    [1]  TRUE FALSE  TRUE
-
-As you may have guessed, though, not all type conversions are possible:
-
-``` r
-as.double("kiwi")
-```
-
-    Warning: NAs introduced by coercion
-
-    [1] NA
-
-<br> <br>
-
-------------------------------------------------------------------------
-
 ### Challenge 4
 
 An important part of every data analysis is cleaning input data. Here,
@@ -713,6 +689,7 @@ Start by creating the new data frame:
 
 ``` r
 cats_v2 <- data.frame(
+  name = c("Luna", "Misty", "Bella", "Oliver"),
   coat = c("calico", "black", "tabby", "tabby"),
   weight = c(2.1, 5.0, 3.2, "2.3 or 2.4"),
   likes_string = c(1, 0, 1, 1)
@@ -756,17 +733,18 @@ Click for the solution
 cats_v2
 ```
 
-        coat     weight likes_string
-    1 calico        2.1            1
-    2  black          5            0
-    3  tabby        3.2            1
-    4  tabby 2.3 or 2.4            1
+        name   coat     weight likes_string
+    1   Luna calico        2.1            1
+    2  Misty  black          5            0
+    3  Bella  tabby        3.2            1
+    4 Oliver  tabby 2.3 or 2.4            1
 
 ``` r
 str(cats_v2)
 ```
 
-    'data.frame':   4 obs. of  3 variables:
+    'data.frame':   4 obs. of  4 variables:
+     $ name        : chr  "Luna" "Misty" "Bella" "Oliver"
      $ coat        : chr  "calico" "black" "tabby" "tabby"
      $ weight      : chr  "2.1" "5" "3.2" "2.3 or 2.4"
      $ likes_string: num  1 0 1 1
@@ -781,11 +759,11 @@ cats_v2$weight[4] <- 2.35
 cats_v2
 ```
 
-        coat weight likes_string
-    1 calico    2.1            1
-    2  black      5            0
-    3  tabby    3.2            1
-    4  tabby   2.35            1
+        name   coat weight likes_string
+    1   Luna calico    2.1            1
+    2  Misty  black      5            0
+    3  Bella  tabby    3.2            1
+    4 Oliver  tabby   2.35            1
 
 ``` r
 # 4. Convert the weight column to the right data type:
@@ -801,7 +779,7 @@ mean(cats_v2$weight)
 
 ------------------------------------------------------------------------
 
-<br> <br>
+<br>
 
 ## Learn more
 
@@ -849,10 +827,10 @@ In RStudio’s **Files pane**, let’s find our new file, click on it, and
 then click “View File”. That way, the file will open in the editor,
 where it should look like this:
 
-    "coat","weight","likes_string"
-    "calico",2.1,1
-    "black",5,0
-    "tabby",3.2,1
+    "name","coat","weight","likes_string"
+    "Luna","calico",2.1,1
+    "Misty","black",5,0
+    "Bella","tabby",3.2,1
 
 (Note that R adds double quotes `"..."` around strings – if you want to
 avoid this, add `quote = FALSE` to `write.csv()`.)
